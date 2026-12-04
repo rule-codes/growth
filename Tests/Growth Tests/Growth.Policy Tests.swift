@@ -1,4 +1,4 @@
-import Growth_Test_Support
+import Growth
 import Testing
 
 enum `Growth.Policy Tests` {}

@@ -72,4 +72,3 @@ extension Growth.Policy where Element: ~Copyable {
 extension Growth.Policy where Element: ~Copyable {
     public typealias Count = Tagged::Tagged<Element, Cardinal::Cardinal>
 }
-

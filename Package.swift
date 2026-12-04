@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Growth", targets: ["Growth"]),
-
-        .library(name: "Growth Foundation Integration", targets: ["Growth Foundation Integration"]),
-        .library(name: "Growth Test Support", targets: ["Growth Test Support"]),
+        .library(name: "Growth", targets: ["Growth"])
     ],
     dependencies: [
         .package(
@@ -41,27 +38,11 @@ let package = Package(
             ],
             path: "Sources/Growth"
         ),
-
-        .target(
-            name: "Growth Foundation Integration",
-            dependencies: [
-                .target(name: "Growth")
-            ],
-            path: "Sources/Growth Foundation Integration"
-        ),
-        .target(
-            name: "Growth Test Support",
-            dependencies: [
-                .target(name: "Growth")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Growth Tests",
             dependencies: [
                 .product(name: "Ratio", package: "ratio"),
                 .target(name: "Growth"),
-                .target(name: "Growth Test Support"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Tagged", package: "tagged"),
             ],
