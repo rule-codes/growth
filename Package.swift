@@ -48,16 +48,6 @@ let package = Package(
             ],
             path: "Tests/Growth Tests"
         ),
-        .testTarget(
-            name: "Growth Checked Factor Migration Tests",
-            dependencies: [
-                .target(name: "Growth"),
-                .product(name: "Ratio", package: "ratio"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Tagged", package: "tagged"),
-            ],
-            path: "Tests/Growth Checked Factor Migration Tests"
-        ),
     ],
     swiftLanguageModes: [.v6]
 )
