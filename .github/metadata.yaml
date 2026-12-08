@@ -1,9 +1,0 @@
-description: "Pluggable capacity-growth strategies for owned, resizable regions and buffers."
-topics:
-  - primitives
-  - growth
-  - buffer
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: atom
