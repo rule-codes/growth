@@ -53,7 +53,7 @@ extension Growth.Policy where Element: ~Copyable {
     public static func factor(
         _ scale: Ratio<Element, Element>
     ) throws(Error) -> Self {
-        guard scale.value >= .one else { throw .invalidFactor(scale) }
+        guard scale.numerator >= scale.denominator else { throw .invalidFactor(scale) }
         return Self { current throws(Error) in
             do throws(Ratio<Element, Element>.Error) {
                 return Count.max(try scale.applying(to: current), .one)
