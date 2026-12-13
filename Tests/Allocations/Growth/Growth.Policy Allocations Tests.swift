@@ -5,14 +5,14 @@
 
     extension Allocations {
         // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let policyRatio: Ratio<Int, Int>? = try? .init(numerator: 3, denominator: 2)
-        // SAFETY: set once at first use and never mutated.
         nonisolated(unsafe) static let policyCount: Growth.Policy<Int>.Count = 4
 
         @Test
         func `Growth.Policy.capacity(from:) makes no allocation`() {
             Self.record("Growth.Policy.capacity(from:)", expected: 0) {
-                Benchmark.consume(try? Growth.Policy<Int>.doubling.capacity(from: Self.policyCount))
+                do throws(Growth.Policy<Int>.Error) {
+                    Benchmark.consume(try Growth.Policy<Int>.doubling.capacity(from: Self.policyCount))
+                } catch {}
             }
         }
 
@@ -25,9 +25,12 @@
 
         // CEILING: The policy keeps its ratio in the context of an escaping closure: one allocation.
         @Test
-        func `Growth.Policy.factor(_:) makes one allocation`() {
+        func `Growth.Policy.factor(_:) makes one allocation`() throws(Ratio<Int, Int>.Error) {
+            let ratio = try Ratio<Int, Int>(numerator: 3, denominator: 2)
             Self.record("Growth.Policy.factor(_:)", expected: 1) {
-                Benchmark.consume(Self.policyRatio.flatMap { try? Growth.Policy<Int>.factor($0) })
+                do throws(Growth.Policy<Int>.Error) {
+                    Benchmark.consume(try Growth.Policy<Int>.factor(ratio))
+                } catch {}
             }
         }
     }
