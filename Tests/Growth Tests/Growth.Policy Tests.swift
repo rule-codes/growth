@@ -111,7 +111,7 @@ extension `Growth.Policy Tests` {
             #expect(capacity == 17)
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `checked policies can be evaluated in another task`() async throws {
             let policy = try Policy.factor(.init(numerator: 3, denominator: 2))
             let capacity = try await Task.detached { try policy.capacity(from: 8) }.value
