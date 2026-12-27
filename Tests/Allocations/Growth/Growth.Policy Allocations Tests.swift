@@ -4,14 +4,12 @@
     import Testing
 
     extension Allocations {
-        // SAFETY: set once at first use and never mutated.
-        nonisolated(unsafe) static let policyCount: Growth.Policy<Int>.Count = 4
-
         @Test
         func `Growth.Policy.capacity(from:) makes no allocation`() {
+            let count: Growth.Policy<Int>.Count = 4
             Self.record("Growth.Policy.capacity(from:)", expected: 0) {
                 do throws(Growth.Policy<Int>.Error) {
-                    Benchmark.consume(try Growth.Policy<Int>.doubling.capacity(from: Self.policyCount))
+                    Benchmark.consume(try Growth.Policy<Int>.doubling.capacity(from: count))
                 } catch {}
             }
         }
