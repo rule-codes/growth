@@ -12,7 +12,7 @@ extension `Growth.Policy.Carrier Tests` {
         func `factor scales current capacity`() throws {
             let scale = Ratio<UInt8, UInt8>(3)
             let policy = try Growth.Policy<UInt8>.factor(scale)
-            let count = Tagged<UInt8, Cardinal>(_unchecked: Cardinal(UInt(4)))
+            let count = Tagged<UInt8, Cardinal>(4)
             #expect(try policy.capacity(from: count).underlying.rawValue == UInt(12))
         }
 
@@ -20,7 +20,7 @@ extension `Growth.Policy.Carrier Tests` {
         func `factor floors capacity at one`() throws {
             let scale = Ratio<UInt8, UInt8>(3)
             let policy = try Growth.Policy<UInt8>.factor(scale)
-            let count = Tagged<UInt8, Cardinal>(_unchecked: Cardinal(UInt(0)))
+            let count = Tagged<UInt8, Cardinal>(0)
             #expect(try policy.capacity(from: count).underlying.rawValue == UInt(1))
         }
 

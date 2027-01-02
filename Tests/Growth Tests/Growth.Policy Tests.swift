@@ -26,7 +26,7 @@ extension `Growth.Policy Tests` {
                 _ = try Policy.doubling.capacity(from: .init(Cardinal(last + 1)))
             }
             #expect(throws: Policy.Error.overflow) {
-                _ = try Policy.doubling.capacity(from: .init(Cardinal(UInt.max)))
+                _ = try Policy.doubling.capacity(from: .init(Cardinal.max))
             }
             let subsequent = try Policy.doubling.capacity(from: 4)
             #expect(subsequent == 8)
@@ -60,7 +60,7 @@ extension `Growth.Policy Tests` {
         @Test
         func `identity scaling retains the largest unsigned capacity exactly`() throws {
             let policy = try Policy.factor(.identity)
-            let capacity = try policy.capacity(from: .init(Cardinal(UInt.max)))
+            let capacity = try policy.capacity(from: .init(Cardinal.max))
             #expect(capacity.underlying.rawValue == UInt.max)
         }
 
